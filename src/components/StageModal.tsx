@@ -81,9 +81,9 @@ export function StageModal({ stageNumber, onClose, onComplete }: StageModalProps
 
   return (
     <div className="fixed inset-0 bg-white z-50 overflow-y-auto">
-      <div className="min-h-screen p-8">
+      <div className="min-h-screen p-4 sm:p-8 pb-[env(safe-area-inset-bottom)]">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center justify-between mb-6 sm:mb-8 sticky top-0 bg-white z-10 py-2">
           <div className="flex items-center gap-4">
             <Button
               variant="ghost"
@@ -132,11 +132,12 @@ export function StageModal({ stageNumber, onClose, onComplete }: StageModalProps
         </AnimatePresence>
 
         {/* Navigation */}
-        <div className="flex items-center justify-between mt-12">
+        <div className="flex items-center justify-between mt-8 sm:mt-12 sticky bottom-0 bg-white py-4 mt-4">
           <Button
             variant="outline"
             onClick={handleBack}
             disabled={currentExercise === 0}
+            className="h-11 px-4 text-sm"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Voltar
@@ -144,6 +145,7 @@ export function StageModal({ stageNumber, onClose, onComplete }: StageModalProps
           <Button
             onClick={handleNext}
             disabled={currentExercise >= answers.length}
+            className="h-11 px-4 text-sm"
           >
             {currentExercise === totalExercises - 1 ? 'Finalizar' : 'Próximo'}
             <ArrowRight className="w-4 h-4 ml-2" />

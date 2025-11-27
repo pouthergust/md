@@ -397,11 +397,11 @@ export function Stage6({ exerciseNumber, onAnswer, hasAnswered }: Stage6Props) {
       {(exercise.type === 'xor-negation' || exercise.type === 'final-quiz') && (
         <div className="mb-8">
           <p className="mb-4">Qual é o valor lógico final?</p>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <button
               onClick={() => !hasAnswered && setSelectedAnswer(true)}
               disabled={hasAnswered}
-              className={`p-8 border-2 rounded-lg transition-all ${
+              className={`p-4 sm:p-8 border-2 rounded-lg transition-all ${
                 hasAnswered
                   ? selectedAnswer === true && exercise.answer === true
                     ? 'border-green-500 bg-green-50'
@@ -415,7 +415,7 @@ export function Stage6({ exerciseNumber, onAnswer, hasAnswered }: Stage6Props) {
                   : 'border-gray-200 hover:border-gray-400'
               }`}
             >
-              <div className="text-3xl mb-2">V</div>
+              <div className="text-2xl sm:text-3xl mb-2">V</div>
               <div className="text-sm text-gray-600">Verdadeiro</div>
               {hasAnswered && exercise.answer === true && (
                 <div className="text-xs text-green-600 mt-2">✓ Correto</div>
@@ -424,7 +424,7 @@ export function Stage6({ exerciseNumber, onAnswer, hasAnswered }: Stage6Props) {
             <button
               onClick={() => !hasAnswered && setSelectedAnswer(false)}
               disabled={hasAnswered}
-              className={`p-8 border-2 rounded-lg transition-all ${
+              className={`p-4 sm:p-8 border-2 rounded-lg transition-all ${
                 hasAnswered
                   ? selectedAnswer === false && exercise.answer === false
                     ? 'border-green-500 bg-green-50'
@@ -438,7 +438,7 @@ export function Stage6({ exerciseNumber, onAnswer, hasAnswered }: Stage6Props) {
                   : 'border-gray-200 hover:border-gray-400'
               }`}
             >
-              <div className="text-3xl mb-2">F</div>
+              <div className="text-2xl sm:text-3xl mb-2">F</div>
               <div className="text-sm text-gray-600">Falso</div>
               {hasAnswered && exercise.answer === false && (
                 <div className="text-xs text-green-600 mt-2">✓ Correto</div>

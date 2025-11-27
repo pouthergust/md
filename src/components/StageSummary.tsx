@@ -23,7 +23,7 @@ export function StageSummary({
   const seconds = timeSpent % 60;
 
   return (
-    <div className="fixed inset-0 bg-white z-50 flex items-center justify-center p-8">
+    <div className="fixed inset-0 bg-white z-50 flex items-center justify-center p-4 sm:p-8">
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -34,7 +34,7 @@ export function StageSummary({
           animate={{ scale: 1 }}
           transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
         >
-          <CheckCircle className="w-20 h-20 mx-auto mb-6" />
+          <CheckCircle className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 sm:mb-6" />
         </motion.div>
 
         <h2 className="mb-4">Estágio {stageNumber} Concluído!</h2>
@@ -43,7 +43,7 @@ export function StageSummary({
         </p>
 
         {/* Stats grid */}
-        <div className="grid grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-12">
           <div className="border-2 border-gray-200 rounded-lg p-6">
             <Target className="w-8 h-8 mx-auto mb-3 text-gray-700" />
             <div className="text-3xl mb-2">{accuracy.toFixed(0)}%</div>
@@ -66,21 +66,21 @@ export function StageSummary({
         </div>
 
         {/* Exercise breakdown */}
-        <div className="flex items-center justify-center gap-2 mb-12">
+        <div className="flex items-center justify-center gap-2 flex-wrap mb-8 sm:mb-12">
           {answers.map((answer, index) => (
             <motion.div
               key={index}
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.3 + index * 0.05 }}
-              className={`w-10 h-10 rounded-full flex items-center justify-center ${
+              className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center ${
                 answer.correct ? 'bg-black text-white' : 'bg-gray-300'
               }`}
             >
               {answer.correct ? (
-                <CheckCircle className="w-5 h-5" />
+                <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5" />
               ) : (
-                <XCircle className="w-5 h-5" />
+                <XCircle className="w-4 h-4 sm:w-5 sm:h-5" />
               )}
             </motion.div>
           ))}

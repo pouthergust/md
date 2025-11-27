@@ -34,9 +34,9 @@ export function FinalCelebration({ stageProgress, onRestart }: FinalCelebrationP
   const seconds = totalTime % 60;
 
   return (
-    <div className="fixed inset-0 bg-white z-50 flex items-center justify-center p-8 overflow-hidden">
+    <div className="fixed inset-0 bg-white z-50 flex items-center justify-center p-4 sm:p-8 overflow-hidden">
       {/* Monochrome confetti */}
-      {confetti.map(particle => (
+      {confetti.slice(0, 30).map(particle => (
         <motion.div
           key={particle.id}
           className="absolute w-2 h-2 bg-black rounded-full"
@@ -68,17 +68,17 @@ export function FinalCelebration({ stageProgress, onRestart }: FinalCelebrationP
           animate={{ scale: 1 }}
           transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
         >
-          <Trophy className="w-24 h-24 mx-auto mb-6" />
+          <Trophy className="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-4 sm:mb-6" />
         </motion.div>
 
         <h1 className="mb-4">Parabéns!</h1>
-        <p className="text-xl text-gray-600 mb-12">
+        <p className="text-base sm:text-xl text-gray-600 mb-8 sm:mb-12">
           Você completou toda a Trilha de Aprendizagem de Proposições Lógicas
         </p>
 
         {/* Overall stats */}
-        <div className="grid grid-cols-2 gap-6 mb-12">
-          <div className="border-2 border-black rounded-lg p-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-12">
+          <div className="border-2 border-black rounded-lg p-4 sm:p-8">
             <Target className="w-10 h-10 mx-auto mb-4" />
             <div className="text-4xl mb-2">{totalAccuracy.toFixed(0)}%</div>
             <p className="text-gray-600">Precisão Geral</p>
@@ -87,7 +87,7 @@ export function FinalCelebration({ stageProgress, onRestart }: FinalCelebrationP
             </div>
           </div>
 
-          <div className="border-2 border-black rounded-lg p-8">
+          <div className="border-2 border-black rounded-lg p-4 sm:p-8">
             <Clock className="w-10 h-10 mx-auto mb-4" />
             <div className="text-4xl mb-2">
               {minutes}:{seconds.toString().padStart(2, '0')}
@@ -100,14 +100,14 @@ export function FinalCelebration({ stageProgress, onRestart }: FinalCelebrationP
         </div>
 
         {/* Stage breakdown */}
-        <div className="bg-gray-50 rounded-lg p-8 mb-12">
+        <div className="bg-gray-50 rounded-lg p-4 sm:p-8 mb-8 sm:mb-12">
           <h3 className="mb-6">Desempenho por Estágio</h3>
           <div className="space-y-4">
             {[1, 2, 3, 4, 5].map(stageNum => {
               const stage = stageProgress[stageNum];
               return (
                 <div key={stageNum} className="flex items-center gap-4">
-                  <div className="w-24 text-left text-sm text-gray-600">
+                  <div className="w-24 sm:w-28 text-left text-sm text-gray-600">
                     Estágio {stageNum}
                   </div>
                   <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
@@ -118,7 +118,7 @@ export function FinalCelebration({ stageProgress, onRestart }: FinalCelebrationP
                       transition={{ delay: 0.5 + stageNum * 0.1, duration: 0.5 }}
                     />
                   </div>
-                  <div className="w-16 text-right text-sm">
+                  <div className="w-12 sm:w-16 text-right text-sm">
                     {stage?.accuracy.toFixed(0)}%
                   </div>
                 </div>

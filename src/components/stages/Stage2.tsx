@@ -139,19 +139,19 @@ export function Stage2({ exerciseNumber, onAnswer, hasAnswered }: Stage2Props) {
       </div>
 
       {exercise.type === 'rows' && (
-        <div className="grid grid-cols-2 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-8">
           {exercise.options.map((option: number) => (
             <button
               key={option}
               onClick={() => !hasAnswered && setSelectedAnswer(option)}
               disabled={hasAnswered}
-              className={`p-6 border-2 rounded-lg transition-all ${
+              className={`p-4 sm:p-6 border-2 rounded-lg transition-all ${
                 selectedAnswer === option
                   ? 'border-black bg-gray-50'
                   : 'border-gray-200 hover:border-gray-400'
               } ${hasAnswered ? 'opacity-50' : ''}`}
             >
-              <div className="text-3xl">{option}</div>
+              <div className="text-2xl sm:text-3xl">{option}</div>
               <div className="text-sm text-gray-600 mt-2">linhas</div>
             </button>
           ))}
@@ -225,13 +225,13 @@ export function Stage2({ exerciseNumber, onAnswer, hasAnswered }: Stage2Props) {
       )}
 
       {(exercise.type === 'drag-fill' || exercise.type === 'quiz') && (
-        <div className="grid grid-cols-2 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-8">
           {exercise.options?.map((option: any) => (
             <button
               key={option.label}
               onClick={() => !hasAnswered && setSelectedAnswer(option.value)}
               disabled={hasAnswered}
-              className={`p-6 border-2 rounded-lg transition-all ${
+              className={`p-4 sm:p-6 border-2 rounded-lg transition-all ${
                 selectedAnswer === option.value
                   ? 'border-black bg-gray-50'
                   : 'border-gray-200 hover:border-gray-400'

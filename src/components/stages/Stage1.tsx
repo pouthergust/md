@@ -134,8 +134,8 @@ export function Stage1({ exerciseNumber, onAnswer, hasAnswered }: Stage1Props) {
       {(exercise.type === 'classify' || exercise.type === 'quiz') && (
         <>
           {exercise.sentence && (
-            <div className="bg-gray-50 border-2 border-gray-200 rounded-lg p-8 mb-8">
-              <p className="text-xl text-center">"{exercise.sentence}"</p>
+            <div className="bg-gray-50 border-2 border-gray-200 rounded-lg p-4 sm:p-8 mb-8">
+              <p className="text-lg sm:text-xl text-center">"{exercise.sentence}"</p>
             </div>
           )}
 

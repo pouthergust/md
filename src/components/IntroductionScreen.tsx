@@ -8,7 +8,7 @@ interface IntroductionScreenProps {
 
 export function IntroductionScreen({ onStart }: IntroductionScreenProps) {
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-8">
+    <div className="min-h-screen bg-white flex items-center justify-center p-4 sm:p-8">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -16,40 +16,40 @@ export function IntroductionScreen({ onStart }: IntroductionScreenProps) {
         className="max-w-4xl w-full"
       >
         {/* Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-8 sm:mb-12">
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
           >
-            <BookOpen className="w-16 h-16 mx-auto mb-6" />
+            <BookOpen className="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6" />
           </motion.div>
           <h1 className="mb-4">Introdução à Lógica Booleana</h1>
         </div>
 
         {/* Main content */}
-        <div className="bg-gray-50 border-2 border-gray-200 rounded-lg p-8 mb-8">
-          <p className="text-lg mb-6 leading-relaxed">
+        <div className="bg-gray-50 border-2 border-gray-200 rounded-lg p-4 sm:p-8 mb-8">
+          <p className="text-base sm:text-lg mb-4 sm:mb-6 leading-relaxed">
             A Lógica Booleana é o alicerce da lógica matemática e da computação moderna. 
             Ela trabalha com dois valores possíveis — <strong>Verdadeiro (V)</strong> e <strong>Falso (F)</strong> — 
             e combina afirmações usando operadores lógicos. Esses operadores são usados para representar situações reais, 
             construir tabelas-verdade e entender relações entre proposições.
           </p>
-          <p className="text-lg leading-relaxed">
+          <p className="text-base sm:text-lg leading-relaxed">
             Na computação, a lógica booleana é aplicada em condições de decisão, circuitos digitais e expressões de programação.
           </p>
         </div>
 
         {/* Key concepts grid */}
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
+        <div className="grid md:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="border-2 border-gray-200 rounded-lg p-6"
+            className="border-2 border-gray-200 rounded-lg p-4 sm:p-6"
           >
             <div className="flex items-center gap-3 mb-3">
-              <CheckCircle className="w-6 h-6" />
+              <CheckCircle className="w-5 h-5 sm:w-6 sm:h-6" />
               <h3 className="text-lg">Verdadeiro (V)</h3>
             </div>
             <p className="text-sm text-gray-600">
@@ -64,10 +64,10 @@ export function IntroductionScreen({ onStart }: IntroductionScreenProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="border-2 border-gray-200 rounded-lg p-6"
+            className="border-2 border-gray-200 rounded-lg p-4 sm:p-6"
           >
             <div className="flex items-center gap-3 mb-3">
-              <XCircle className="w-6 h-6" />
+              <XCircle className="w-5 h-5 sm:w-6 sm:h-6" />
               <h3 className="text-lg">Falso (F)</h3>
             </div>
             <p className="text-sm text-gray-600">
@@ -82,10 +82,10 @@ export function IntroductionScreen({ onStart }: IntroductionScreenProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="border-2 border-gray-200 rounded-lg p-6"
+            className="border-2 border-gray-200 rounded-lg p-4 sm:p-6"
           >
             <div className="flex items-center gap-3 mb-3">
-              <Zap className="w-6 h-6" />
+              <Zap className="w-5 h-5 sm:w-6 sm:h-6" />
               <h3 className="text-lg">Operadores</h3>
             </div>
             <p className="text-sm text-gray-600">

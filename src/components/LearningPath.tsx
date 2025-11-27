@@ -22,24 +22,24 @@ const stages = [
 
 export function LearningPath({ stageProgress, onStageClick }: LearningPathProps) {
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="max-w-6xl mx-auto px-4">
       {/* Path visualization */}
-      <div className="relative flex items-center justify-center gap-8 mb-12">
-        {/* Connecting line */}
-        <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-gray-300 -translate-y-1/2 -z-10" />
-
+      <div
+        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6 mb-8 sm:mb-12"
+        aria-label="Trilha de estágios"
+      >
         {stages.map((stage, index) => {
           const isCompleted = stageProgress[stage.number]?.completed;
           const isAccessible = index === 0 || stageProgress[stage.number - 1]?.completed;
 
           return (
-            <div key={stage.number} className="flex flex-col items-center gap-4">
+            <div key={stage.number} className="flex flex-col items-center gap-3 sm:gap-4">
               {/* Node */}
               <button
                 onClick={() => isAccessible && onStageClick(stage.number)}
                 disabled={!isAccessible}
                 className={`
-                  relative w-20 h-20 rounded-full border-4 
+                  relative w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 
                   flex items-center justify-center
                   transition-all duration-300
                   ${isCompleted 
@@ -51,17 +51,17 @@ export function LearningPath({ stageProgress, onStageClick }: LearningPathProps)
                 `}
               >
                 {isCompleted ? (
-                  <Check className="w-8 h-8" />
+                  <Check className="w-6 h-6 sm:w-8 sm:h-8" />
                 ) : (
-                  <span className="text-2xl">{stage.number}</span>
+                  <span className="text-lg sm:text-2xl">{stage.number}</span>
                 )}
               </button>
 
               {/* Stage info */}
               <div className="text-center max-w-[140px]">
                 <div className="mb-1">Stage {stage.number}</div>
-                <p className="text-sm text-gray-600">{stage.title}</p>
-                <p className="text-xs text-gray-500 mt-1">{stage.difficulty}</p>
+                <p className="text-xs sm:text-sm text-gray-600">{stage.title}</p>
+                <p className="text-[11px] sm:text-xs text-gray-500 mt-1">{stage.difficulty}</p>
               </div>
             </div>
           );

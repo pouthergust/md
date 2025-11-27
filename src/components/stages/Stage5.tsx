@@ -249,29 +249,29 @@ export function Stage5({ exerciseNumber, onAnswer, hasAnswered }: Stage5Props) {
       {(exercise.type === 'evaluate' || exercise.type === 'complex-eval' || exercise.type === 'final-quiz') && (
         <div className="mb-8">
           <p className="mb-4">Qual é o valor lógico final?</p>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <button
               onClick={() => !hasAnswered && setSelectedAnswer(true)}
               disabled={hasAnswered}
-              className={`p-8 border-2 rounded-lg transition-all ${
+              className={`p-4 sm:p-8 border-2 rounded-lg transition-all ${
                 selectedAnswer === true
                   ? 'border-black bg-gray-50'
                   : 'border-gray-200 hover:border-gray-400'
               } ${hasAnswered ? 'opacity-50' : ''}`}
             >
-              <div className="text-3xl mb-2">V</div>
+              <div className="text-2xl sm:text-3xl mb-2">V</div>
               <div className="text-sm text-gray-600">Verdadeiro</div>
             </button>
             <button
               onClick={() => !hasAnswered && setSelectedAnswer(false)}
               disabled={hasAnswered}
-              className={`p-8 border-2 rounded-lg transition-all ${
+              className={`p-4 sm:p-8 border-2 rounded-lg transition-all ${
                 selectedAnswer === false
                   ? 'border-black bg-gray-50'
                   : 'border-gray-200 hover:border-gray-400'
               } ${hasAnswered ? 'opacity-50' : ''}`}
             >
-              <div className="text-3xl mb-2">F</div>
+              <div className="text-2xl sm:text-3xl mb-2">F</div>
               <div className="text-sm text-gray-600">Falso</div>
             </button>
           </div>
